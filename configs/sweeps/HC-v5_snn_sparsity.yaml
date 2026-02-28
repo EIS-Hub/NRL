@@ -1,0 +1,32 @@
+
+grid:
+  seed: [0, 1, 2]
+  student.lambda_freq : [0.01, 0.001, 0.0001, 0.00001, 0.000001]
+
+
+overrides:
+  student_type : snn
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 50
+        cfg_teacher : 
+            path_teacher : 'PPO_logs'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 142
+            reward_threshold_teacher : null
+
+  logger : 
+    wandb_group : HC-v5_SpkEnc
+  
+
+# optional extras
+# seeds: [0, 1, 2]
+# tags:  ["halfcheetah", "sac", "distill"]
+
+
+
+# runs:
+#   - { student.lr: 0.001, finetuning.learning_rate: 0.0003 }
+#   - { student.lr: 0.0005, finetuning.learning_rate: 0.0001, logger.enable_wandb: true }
+# seeds: [0]

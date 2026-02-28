@@ -1,0 +1,58 @@
+### Hyperparameters taken from https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml
+
+seed : 0
+
+# select gpu device
+gpu_id : -1
+
+# teacher params
+path_teacher : 'logs_teacher'
+rl_algo_teacher : 'sac'
+seed_teacher : 0
+
+# standard configs (from argparse)
+save_model : False
+train_model : False
+load_model : False
+batch_size : 256
+sequence_length : 8
+eval_every : 5
+epochs : 50
+student_type : rnn
+verbose : False
+record_video: false
+record_video_state : false
+video_length: 400
+plot_actions_target : false
+plot_hidden_states : false
+monitor_state : false
+
+
+# lr settings
+lr : 1.0e-3
+lr_schedule:
+  type: 'linear'   # or 'linear' or 'constant'
+  min_lr: 0.1e-3
+
+# loss setting
+lambda_kl     : 0.1
+lambda_diff   : 0.0
+lambda_smooth : 0.0
+
+# monitor setting
+monitor_state : true
+
+training_algo : 'RecurrentPPO'
+
+# network parameters
+network_params:
+  policy: 'rnn_agent'
+  
+  policy_kwargs: 
+
+      hidden_size : 256 # 256
+      num_layers : 1
+      quant_input: null
+      bias : true
+      rnn_type : 'rnn' # 'rnn'
+      mask_input_type : null

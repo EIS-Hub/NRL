@@ -1,0 +1,82 @@
+### seed list
+seed_list:
+  - 0
+  - 1
+  - 2
+
+### network parameters
+network_params:
+  'medium_mlp_w2b': "dict(
+        log_std_init=-2,
+        ortho_init=False,
+        activation_fn=nn.Tanh,
+        net_arch=dict(pi=[64,64], vf=[64,64]),
+        quant_arch=dict(
+          pi=[dict(levels=4, cut=0.99),dict(levels=4, cut=0.99),dict(levels=4, cut=0.99)], 
+          vf=[dict(levels=4, cut=0.99),dict(levels=4, cut=0.99),dict(levels=4, cut=0.99)]
+        )
+            )"
+  'medium_mlp_w4b': "dict(
+        log_std_init=-2,
+        ortho_init=False,
+        activation_fn=nn.Tanh,
+        net_arch=dict(pi=[64,64], vf=[64,64]),
+        quant_arch=dict(
+          pi=[dict(levels=16, cut=0.99),dict(levels=16, cut=0.99),dict(levels=16, cut=0.99)], 
+          vf=[dict(levels=16, cut=0.99),dict(levels=16, cut=0.99),dict(levels=16, cut=0.99)]
+        )
+            )"
+  'medium_mlp_w8b': "dict(
+        log_std_init=-2,
+        ortho_init=False,
+        activation_fn=nn.Tanh,
+        net_arch=dict(pi=[64,64], vf=[64,64]),
+        quant_arch=dict(
+          pi=[dict(levels=256, cut=0.99),dict(levels=256, cut=0.99),dict(levels=256, cut=0.99)], 
+          vf=[dict(levels=256, cut=0.99),dict(levels=256, cut=0.99),dict(levels=256, cut=0.99)]
+        )
+            )"
+  'medium_mlp_w05n': "dict(
+        log_std_init=-2,
+        ortho_init=False,
+        activation_fn=nn.Tanh,
+        net_arch=dict(pi=[64,64], vf=[64,64]),
+        quant_arch=dict(
+          pi=[dict(sd_noise=0.05),dict(sd_noise=0.05),dict(sd_noise=0.05)], 
+          vf=[dict(sd_noise=0.05),dict(sd_noise=0.05),dict(sd_noise=0.05)]
+        ),
+        quant_acts=dict(
+          pi=[dict(sd_noise=0.05),dict(sd_noise=0.05),dict(sd_noise=0.05)],
+          vf=[dict(sd_noise=0.05),dict(sd_noise=0.05),dict(sd_noise=0.05)]
+        )
+            )"
+  'medium_mlp_w10n': "dict(
+        log_std_init=-2,
+        ortho_init=False,
+        activation_fn=nn.Tanh,
+        net_arch=dict(pi=[64,64], vf=[64,64]),
+        quant_arch=dict(
+          pi=[dict(sd_noise=0.10),dict(sd_noise=0.10),dict(sd_noise=0.10)], 
+          vf=[dict(sd_noise=0.10),dict(sd_noise=0.10),dict(sd_noise=0.10)]
+        ),
+        quant_acts=dict(
+          pi=[dict(sd_noise=0.10),dict(sd_noise=0.10),dict(sd_noise=0.10)],
+          vf=[dict(sd_noise=0.10),dict(sd_noise=0.10),dict(sd_noise=0.10)]
+        )
+            )"
+  'medium_mlp_w20n': "dict(
+        log_std_init=-2,
+        ortho_init=False,
+        activation_fn=nn.Tanh,
+        net_arch=dict(pi=[64,64], vf=[64,64]),
+        quant_arch=dict(
+          pi=[dict(sd_noise=0.20),dict(sd_noise=0.20),dict(sd_noise=0.20)], 
+          vf=[dict(sd_noise=0.20),dict(sd_noise=0.20),dict(sd_noise=0.20)]
+        ),
+        quant_acts=dict(
+          pi=[dict(sd_noise=0.20),dict(sd_noise=0.20),dict(sd_noise=0.20)],
+          vf=[dict(sd_noise=0.20),dict(sd_noise=0.20),dict(sd_noise=0.20)]
+        )
+            )"
+
+

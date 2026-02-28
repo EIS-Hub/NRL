@@ -1,0 +1,21 @@
+name: nrl
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pyyaml
+  - matplotlib
+  - pandas
+  - networkx
+  - psutil
+  - imageio
+  - pytorch
+  - tqdm
+  - rich
+  - pip:
+      - stable-baselines3
+      - gymnasium[mujoco]
+      - wandb

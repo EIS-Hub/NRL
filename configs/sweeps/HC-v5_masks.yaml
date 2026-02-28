@@ -1,0 +1,33 @@
+grid:
+  seed: [4]
+  student_type: [rnn, mlp]
+  student.network_params.policy_kwargs.mask_input_type: [null, masked_position, masked_velocity]
+
+overrides:
+  gpu_id : 0
+  env_id : HalfCheetah-v5
+  synch_seed_teacher : true
+
+  logger:
+    enable_wandb : true
+    wandb_phase : curriculum
+    wandb_project : NRL
+    wandb_mode : online
+    wandb_group : HC-v5_masks_e
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 50
+        cfg_teacher : 
+            path_teacher : 'logs_teacher'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 0
+            reward_threshold_teacher : null
+
+    - student_finetune:
+        time_step_train : 200_000
+        path_teacher : 'logs_teacher'
+        rl_algo_teacher : 'sac'
+        seed_teacher : 0
+        reward_threshold_teacher : null
+  

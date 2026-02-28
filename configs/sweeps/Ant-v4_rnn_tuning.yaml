@@ -1,0 +1,41 @@
+grid:
+  seed: [0]
+  # student_type: [mlp, rnn] # TODO: run the snn!
+  # student.network_params.policy_kwargs.mask_input_type: [null, masked_position, masked_velocity]
+  finetuning.sac_params.learning_rate : [1.0e-4, 1.0e-5, 1.0e-6]
+  finetuning.sac_params.ent_coef : [0.2, 0.001, 0.0001]
+  finetuning.sac_params.seq_len : [4,8]
+
+overrides:
+  gpu_id : 0
+  env_id : Ant-v4
+  synch_seed_teacher : true
+  student_type : rnn
+
+  logger:
+    enable_wandb : true
+    wandb_phase : curriculum
+    wandb_project : NRL
+    wandb_mode : online
+    wandb_group : Ant-v4_rnn_tuning
+
+  curriculum:
+    # - student_learn:
+    #     epochs_train_student : 50
+    #     cfg_teacher : 
+    #         path_teacher : 'logs_teacher'
+    #         rl_algo_teacher : 'sac'
+    #         seed_teacher : 0
+            # reward_threshold_teacher : null
+
+    - student_finetune:
+        time_step_train : 100_000
+        path_teacher : 'logs_teacher'
+        rl_algo_teacher : 'sac'
+        seed_teacher : 0
+        reward_threshold_teacher : null
+
+# runs:
+#   - { student.lr: 0.001, finetuning.learning_rate: 0.0003 }
+#   - { student.lr: 0.0005, finetuning.learning_rate: 0.0001, logger.enable_wandb: true }
+# seeds: [0]

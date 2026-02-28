@@ -1,0 +1,19 @@
+# exclude the /results folder   --> here we store the results
+results/
+
+# exclude the /wandb folder     --> here we store the meta-data from the WandB platform
+wandb/
+
+# pycache...
+__pycache__/
+.DS_Store
+
+# we'll not track the logs and trained models
+logs/
+videos/
+
+#ignoring the plotting codes
+plotting/
+
+# also make sure that you are not tracking your venv folder
+.venv/

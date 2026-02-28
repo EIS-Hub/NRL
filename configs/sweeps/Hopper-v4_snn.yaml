@@ -1,0 +1,41 @@
+grid:
+  seed: [9]
+  student.network_params.policy_kwargs.pop_size: [10]
+  student.network_params.policy_kwargs.pop_out: [10]
+  student.network_params.policy_kwargs.steps: [5]
+  student.network_params.policy_kwargs.encoding_type: ['DiffPOP']
+  student.network_params.policy_kwargs.decoding_type: ['DiffPOP']
+
+  # network architecture
+  student.network_params.policy_kwargs.net_arch.pi : [[256,256]]
+  student.network_params.policy_kwargs.recurrent : [false]
+
+overrides:
+  student_type : snn
+  gpu_id : 1
+  env_id : Hopper-v4
+  synch_seed_teacher : true
+
+  logger:
+      enable_wandb : true
+      wandb_phase : curriculum
+      wandb_project : NRL
+      wandb_mode : online
+      wandb_group : SNN_Hopper-v4_d
+
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 50
+        cfg_teacher : 
+            path_teacher : 'logs_teacher'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 0
+            reward_threshold_teacher : null
+
+    - student_finetune:
+        time_step_train : 200_000
+        path_teacher : 'logs_teacher'
+        rl_algo_teacher : 'sac'
+        seed_teacher : 0
+        reward_threshold_teacher : null

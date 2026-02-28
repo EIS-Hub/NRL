@@ -1,0 +1,91 @@
+### Hyperparameters taken from https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml
+
+seed : 0
+
+# teacher params
+path_teacher : 'logs_teacher'
+rl_algo_teacher : 'sac'
+seed_teacher : 0
+
+# lr settings
+lr : 1.0e-2
+lr_schedule:
+  type: 'linear'   # or 'linear' or 'constant'
+  min_lr: 1.0e-3
+
+# standard configs (from argparse)
+save_model : False
+train_model : False
+load_model : False
+batch_size : 256
+sequence_length : 8 #16
+eval_every : 5
+epochs : 50
+student_type : snn
+verbose : False
+record_video: False
+record_video_state : False
+video_length: 400
+plot_actions_target : false
+
+# loss setting
+lambda_kl     : 0.1
+lambda_diff   : 0.0
+lambda_smooth : 0.0
+lambda_freq   : 0.0
+# mean_freq     : 0.10
+
+# testing setting
+rram_noise : false
+
+# monitor setting
+monitor_state : true
+
+training_algo : 'RecurrentPPO'
+
+# network parameters
+network_params:
+  policy: 'SNN_lazy'
+  policy_kwargs:
+  
+      net_arch :
+        'pi' : [256,256]
+
+      # quant_arch :
+      #   'pi' : 
+      #     - 'sd_noise' : 0.025
+      #     - 'sd_noise' : 0.025
+
+      # quant_acts :
+      #   'pi' : 
+      #     - 'sd_noise' : 0.02
+      #     - 'sd_noise' : 0.02
+
+      # quant_taus :
+      #   'pi':
+      #     - 'levels' : 16
+      #     - 'levels' : 16
+
+      quant_input : null
+      recurrent : false
+      bias : true
+      learn_alpha : true
+      tau_mean : 0.1
+      tau_sd : 0.0
+      tau_out : 0.05
+      dt : 0.01
+      differential_input : false
+      encoding_type : 'DiffPOP'
+      decoding_type : 'DiffPOP'
+      encoding_delta : false
+      input_expansion : 'flat'
+      mask_input_type : null
+      steps : 5
+      pop_size : 10
+      pop_out : 10
+
+
+# quant_arch = dict(pi=[dict(sd_noise=0.05),dict(sd_noise=0.05),] ),
+# quant_arch = dict(pi=[dict(sd_noise=0.05),dict(sd_noise=0.05),] ),
+# tau_mean=0.1
+# dt = 0.02

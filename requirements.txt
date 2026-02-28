@@ -1,0 +1,19 @@
+# Core numerical and ML stack
+numpy
+torch
+stable-baselines3
+gymnasium[mujoco]
+PyYAML
+tqdm
+
+# Logging and experiment tracking
+wandb
+
+# Visualization and analysis
+matplotlib
+pandas
+
+# Utilities used by optional code paths
+imageio
+networkx
+psutil

@@ -1,0 +1,38 @@
+grid:
+  seed: [0,1,2,3,4]
+  student_type: [mlp, rnn] # TODO: run the snn!
+  student.lambda_kl : [0.0, 0.1, 0.2, 0.5, 1.0]
+
+
+overrides:
+  gpu_id : 0
+  env_id : HalfCheetah-v4
+  synch_seed_teacher : true
+
+  logger:
+    enable_wandb : true
+    wandb_phase : curriculum
+    wandb_project : NRL
+    wandb_mode : online
+    wandb_group : PD_lambdaKL_HC-v4
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 50
+        cfg_teacher : 
+            path_teacher : 'logs_teacher'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 0
+            reward_threshold_teacher : null
+
+    - student_finetune:
+        time_step_train : 100_000
+        path_teacher : 'logs_teacher'
+        rl_algo_teacher : 'sac'
+        seed_teacher : 0
+        reward_threshold_teacher : null
+
+# runs:
+#   - { student.lr: 0.001, finetuning.learning_rate: 0.0003 }
+#   - { student.lr: 0.0005, finetuning.learning_rate: 0.0001, logger.enable_wandb: true }
+# seeds: [0]

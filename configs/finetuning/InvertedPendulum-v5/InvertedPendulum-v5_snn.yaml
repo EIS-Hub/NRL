@@ -1,0 +1,72 @@
+### Hyperparameters taken from https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml
+
+seed : 0
+env_id : 'InvertedPendulum-v5'
+
+# training setting
+train_setting:
+  n_timesteps: 1e6
+  n_steps: 512
+
+# the RL training algorigthm (ppo, td3, sac,...)
+rl_algo: 'sac' # ppo 5, sac 3
+
+actor_mode : snn
+rnn_type : rnn
+rnn_hidden_size : 128
+rnn_layers : 1
+
+enable_wandb : true
+
+# logs
+dir_logs : 'logs'
+
+
+# ppo params
+ppo_params:
+  batch_size: 64
+  gamma: 0.98
+  learning_rate: 2.0633e-05
+  ent_coef: 0.000401762
+  clip_range: 0.1
+  n_epochs: 20
+  gae_lambda: 0.92
+  max_grad_norm: 0.8
+  vf_coef: 0.58096
+
+# td3 params
+td3_params:
+  learning_starts: 10000
+  learning_rate: !!float 1e-3
+  tau : 0.005
+  batch_size: 256
+  gamma : 0.99
+  train_freq: 1
+  gradient_steps: 1
+  # noise_type: 'normal'
+  # noise_std: 0.1
+
+# SAC params
+sac_params:
+  learning_rate: 3.0e-4 # TODO: rename to lr
+  # loss function
+  gamma: 0.99 #
+  tau: 0.005 #
+  # lambda_smooth : 0.0 #
+  # buffer params
+  buffer_size: 1000000  #
+  batch_size: 256 #
+  learning_starts: 10000 #
+  train_freq: 1 #
+  gradient_steps: 1 #
+  # RNN params
+  # buffer_episodes: 5000 # for RNNs
+  seq_len : 4
+  # burn_in : 0
+  # entropy
+  ent_coef: 0.001 #0.0001 #"auto_0.001" # TODO: remove this modif
+  # target_entropy : null
+  target_update_interval: 1
+  use_sde: false
+  sde_sample_freq: -1
+# TODO: for SAC, the MLP has Tanh!!!

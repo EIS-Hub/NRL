@@ -1,0 +1,70 @@
+### Hyperparameters taken from https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml
+
+seed : 0
+
+# select gpu device
+gpu_id : -1
+
+# teacher params
+path_teacher : 'logs_teacher'
+rl_algo_teacher : 'sac'
+seed_teacher : 0
+
+# path logs
+dir_logs : 'logs'
+load_logs : false
+
+# standard configs (from argparse)
+save_model : False
+train_model : False
+load_model : False
+batch_size : 256
+sequence_length : 16
+eval_every : 5
+epochs : 50
+student_type : mlp
+verbose : False
+record_video: False
+record_video_state : False
+video_length: 400
+plot_actions_target : false
+
+# loss setting
+lambda_kl     : 0.1
+lambda_diff   : 0.0
+lambda_smooth : 0.0
+
+# learning rate
+lr : 1.0e-2
+lr_schedule:
+  type: 'linear'   # or 'linear' or 'constant'
+  min_lr: 1.0e-3
+
+# testing setting
+rram_noise : false
+
+# monitor setting
+monitor_state : false
+
+training_algo : 'PPO'
+
+# network parameters
+network_params:
+  policy : 'mlp_agent'
+  
+  policy_kwargs : 
+
+      net_arch : 
+          pi : [256,256]
+      quant_input : null
+      bias : true
+      activation_fn : 'relu'
+      mask_input_type : null
+      log_std_init : -1
+
+      # # quantization of weights
+      # 'quant_arch' :
+      #     'q_suppress' : 0.8 #0.025
+      # # quantization of activations
+      # 'quant_acts' :
+      #     'q_suppress' : 0.0 #0.025

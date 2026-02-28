@@ -1,0 +1,85 @@
+### Hyperparameters taken from https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml
+
+seed : 0
+
+# standard arguments for teacher setup
+save_model : true
+train_model : true
+load_model : false
+skip_dataset_collection : false
+dataset_episodes : 25
+time_step_train : 2_000_000
+eval_freq : 10_000 # 25_000
+env_id : InvertedPendulum-v1
+gpu_id : 'cpu'
+
+# environment parameters
+env_params:
+  n_envs: 1
+  input_normalization: true
+
+
+logger:
+  enable_wandb : false
+
+# training setting
+train_setting:
+  'n_timesteps': 1e6
+  'n_steps': 512
+
+# the RL training algorigthm (ppo, td3, sac,...)
+rl_algo: 'sac' # ppo 5, sac 3
+
+# reward thresholds
+# reward_thresholds : [4000]
+
+
+# ppo params
+ppo_params:
+    n_envs: 1
+    n_timesteps: !!float 1e6
+    batch_size: 64
+    n_steps: 32
+    gamma: 0.999
+    learning_rate: 0.000222425
+    ent_coef: 1.37976e-07
+    clip_range: 0.4
+    n_epochs: 5
+    gae_lambda: 0.9
+    max_grad_norm: 0.3
+    vf_coef: 0.19816
+
+# td3 params
+td3_params:
+  'learning_starts': 10000
+  'learning_rate': !!float 1e-3
+  'tau' : 0.005
+  'batch_size': 256
+  'gamma' : 0.99
+  'train_freq': 1
+  'gradient_steps': 1
+  # 'noise_type': 'normal'
+  # 'noise_std': 0.1
+
+# SAC params TODO: i'm experimenting with values! return to normal setting 
+sac_params:
+  learning_rate: .5e-3 #3.0e-4
+  buffer_size: 1000000
+  learning_starts: 10000
+  batch_size: 128
+  tau: 0.005
+  gamma: 0.99
+  train_freq: 64
+  gradient_steps: 64
+  ent_coef: 0.001 #"auto_0.001" # TODO: remove this modif
+  target_update_interval: 1
+  use_sde: false
+  sde_sample_freq: -1
+
+network_params:
+      net_arch : 
+          pi : [64,64]
+      bias : true
+      activation_fn : 'relu'
+      # differential_input : true
+      mask_input_type : null

@@ -1,0 +1,26 @@
+
+grid:
+  seed: [0,1]
+# optional extras
+# seeds: [0, 1, 2]
+# tags:  ["halfcheetah", "sac", "distill"]
+
+overrides:
+  student_type : mlp
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 10
+        cfg_teacher : 
+            path_teacher : 'PPO_logs'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 142
+            reward_threshold_teacher : null
+
+  logger:
+    wandb_group: test
+
+# runs:
+#   - { student.lr: 0.001, finetuning.learning_rate: 0.0003 }
+#   - { student.lr: 0.0005, finetuning.learning_rate: 0.0001, logger.enable_wandb: true }
+# seeds: [0]

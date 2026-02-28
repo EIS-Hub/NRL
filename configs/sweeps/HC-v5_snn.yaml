@@ -1,0 +1,46 @@
+grid:
+  seed: [4]
+  # student.network_params.policy_kwargs.net_arch.pi: [[1024]]
+  student.network_params.policy_kwargs.pop_size: [5]
+  student.network_params.policy_kwargs.pop_out: [10]
+  student.network_params.policy_kwargs.steps: [4]
+  student.network_params.policy_kwargs.encoding_type: ['DiffPOP']
+  student.network_params.policy_kwargs.decoding_type: ['DiffPOP']
+  
+  lambda_freq : [5.]
+
+
+  # network architecture
+  student.network_params.policy_kwargs.net_arch.pi : [[256,256]]
+  student.network_params.policy_kwargs.recurrent : [false]
+
+
+overrides:
+  student_type : snn
+  gpu_id : 0
+  env_id : HalfCheetah-v5
+  synch_seed_teacher : true
+
+  logger:
+      enable_wandb : true
+      wandb_phase : curriculum
+      wandb_project : NRL
+      wandb_mode : online
+      wandb_group : SNN_HC-v5_sparse_f
+
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 50
+        cfg_teacher : 
+            path_teacher : 'logs_teacher'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 0
+            reward_threshold_teacher : null
+
+    - student_finetune:
+        time_step_train : 200_000
+        path_teacher : 'logs_teacher'
+        rl_algo_teacher : 'sac'
+        seed_teacher : 0
+        reward_threshold_teacher : null

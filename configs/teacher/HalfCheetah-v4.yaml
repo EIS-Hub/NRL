@@ -1,0 +1,94 @@
+### Hyperparameters taken from https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml
+
+seed : 0 # 5
+# 14
+
+# environment parameters
+env_params:
+  'n_envs': 1
+  'input_normalization': true
+
+# standard arguments for teacher setup
+save_model : true
+train_model : true
+load_model : false
+skip_dataset_collection : false
+dataset_episodes : 25
+time_step_train : 2_000_000
+eval_freq : 25_000
+env_id : HalfCheetah-v5
+gpu_id : 'cpu'
+
+# training setting
+train_setting:
+  'n_timesteps': 1e6
+  'n_steps': 512
+
+# the RL training algorigthm (ppo, td3, sac,...)
+rl_algo: 'sac' # ppo 5, sac 3
+
+reward_thresholds : [3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
+
+
+# ppo params
+ppo_params:
+  'batch_size': 64
+  'gamma': 0.98
+  'learning_rate': 2.0633e-05
+  'ent_coef': 0.000401762
+  'clip_range': 0.1
+  'n_epochs': 20
+  'gae_lambda': 0.92
+  'max_grad_norm': 0.8
+  'vf_coef': 0.58096
+
+# td3 params
+td3_params:
+  'learning_starts': 10000
+  'learning_rate': !!float 1e-3
+  'tau' : 0.005
+  'batch_size': 256
+  'gamma' : 0.99
+  'train_freq': 1
+  'gradient_steps': 1
+  # 'noise_type': 'normal'
+  # 'noise_std': 0.1
+
+# SAC params
+sac_params:
+  learning_rate: 3.0e-4
+  buffer_size: 1000000
+  learning_starts: 10000
+  batch_size: 256
+  tau: 0.005
+  gamma: 0.99
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: 0.001 #"auto_0.001" # TODO: remove this modif
+  target_update_interval: 1
+  use_sde: false
+  sde_sample_freq: -1
+
+# network parameters
+ppo_network_params:
+  'policy': 'ActorCriticPolicy'
+  'policy_kwargs': "dict(
+                    log_std_init=-2,
+                    ortho_init=False,
+                    activation_fn=nn.Tanh,
+                    net_arch=dict(pi=[256,256], vf=[256,256]),
+                  )"
+td3_network_params:
+  'policy': 'MLPTD3'
+  'policy_kwargs': "dict(
+                    activation_fn=nn.ReLU,
+                  )"
+
+sac_network_params:
+  net_arch : 
+      pi : [256,256]
+  quant_input : null
+  bias : true
+  activation_fn : 'relu'
+  mask_input_type : null
+  log_std_init : -1

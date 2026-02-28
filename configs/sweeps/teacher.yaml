@@ -1,0 +1,47 @@
+
+grid:
+  # seed: [0,1,2,3,4]
+  seed: [9]
+
+overrides:
+
+  # env_id : 'HalfCheetah-v5'
+  env_id : 'Hopper-v4'
+  # env_id : 'HalfCheetah-v4'
+  # env_id : 'Ant-v4'
+  # env_id : 'InvertedPendulum-v5'
+  # env_id : 'InvertedDoublePendulum-v5'
+  # env_id : 'Ant-v5'
+  # env_id : 'Hopper-v5'
+  # env_id : 'Walker2d-v5'
+
+  student_type : mlp
+
+  gpu_id : 0
+
+  curriculum:
+      - teacher_learn:
+          time_step_train: 1_000_000
+          # time_step_train: 50_000
+
+  logger:
+      enable_wandb : true
+      wandb_phase : curriculum
+      wandb_project : NRL
+      wandb_mode : online
+      # wandb_group : teacher_HC5
+      wandb_group : teacher_Hopper
+      # wandb_group : teacher_Walker2d
+      # wandb_group : teacher_Ant
+      # wandb_group : teacher
+
+# optional extras
+# seeds: [0, 1, 2]
+# tags:  ["halfcheetah", "sac", "distill"]
+
+
+
+# runs:
+#   - { student.lr: 0.001, finetuning.learning_rate: 0.0003 }
+#   - { student.lr: 0.0005, finetuning.learning_rate: 0.0001, logger.enable_wandb: true }
+# seeds: [0]

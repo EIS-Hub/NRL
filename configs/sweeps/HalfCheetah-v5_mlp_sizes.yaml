@@ -1,0 +1,32 @@
+### seed list
+seed_list:
+  - 0
+  - 1
+  - 2
+
+### network parameters
+network_params:
+  'small_mlp': "dict(
+        log_std_init=-2,
+        ortho_init=False,
+        activation_fn=nn.ReLU,
+        net_arch=dict(pi=[16,16], vf=[16,16])
+            )"
+  'medium_mlp_1hid' : "dict(
+        log_std_init=-2,
+        ortho_init=False,
+        activation_fn=nn.ReLU,
+        net_arch=dict(pi=[64,], vf=[64,])
+            )"
+  'medium_mlp': "dict(
+        log_std_init=-2,
+        ortho_init=False,
+        activation_fn=nn.ReLU,
+        net_arch=dict(pi=[64,64], vf=[64,64])
+            )"
+  'large_mlp' : "dict(
+        log_std_init=-2,
+        ortho_init=False,
+        activation_fn=nn.ReLU,
+        net_arch=dict(pi=[256,256], vf=[256,256])
+            )"

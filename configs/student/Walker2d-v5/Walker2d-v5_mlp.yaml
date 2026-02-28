@@ -1,0 +1,49 @@
+### Hyperparameters taken from https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml
+
+seed : 0
+
+# training setting
+train_setting:
+  'n_timesteps': 1e6
+  'n_steps': 512
+
+
+# standard configs (from argparse)
+save_model : False
+train_model : False
+load_model : False
+batch_size : 256
+sequence_length : 16
+eval_every : 5
+epochs : 50
+student_type : snn
+verbose : False
+record_video: False
+record_video_state : False
+video_length: 400
+plot_actions_target : false
+plot_hidden_states : false
+
+# monitor setting
+monitor_state : false
+
+# network parameters
+network_params:
+  policy: 'MLP_agent'
+  
+  policy_kwargs: 
+
+      net_arch : 
+          'pi' : [256,256]
+      quant_input: null
+      bias : true
+      activation_fn : 'relu'
+      # 'quant_arch' :
+      #   'pi' : 
+      #     - 'levels' : 16 #0.025
+      #     - 'levels' : 16
+
+      # 'quant_acts' :
+      #   'pi' : 
+      #     - 'levels' : 16 #0.025
+      #     - 'levels' : 16

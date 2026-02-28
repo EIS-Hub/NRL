@@ -1,0 +1,36 @@
+grid:
+  seed: [2]
+  student_type: [mlp] # TODO: run the snn!
+  student.network_params.policy_kwargs.quant_input: [16, 64, 256, 1024, null]
+
+
+overrides:
+  # student_type : snn
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 50
+        cfg_teacher : 
+            path_teacher : 'PPO_logs'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 2
+            reward_threshold_teacher : null
+
+  logger:
+      enable_wandb : true
+      wandb_phase : curriculum
+      wandb_project : mosaic_rl
+      wandb_mode : online
+      wandb_group : HC-v5_input_quant
+  
+
+# optional extras
+# seeds: [0, 1, 2]
+# tags:  ["halfcheetah", "sac", "distill"]
+
+
+
+# runs:
+#   - { student.lr: 0.001, finetuning.learning_rate: 0.0003 }
+#   - { student.lr: 0.0005, finetuning.learning_rate: 0.0001, logger.enable_wandb: true }
+# seeds: [0]

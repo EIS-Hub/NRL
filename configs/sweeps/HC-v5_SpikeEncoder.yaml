@@ -1,0 +1,37 @@
+
+grid:
+  seed: [0, 1, 2]
+  student.network_params.policy_kwargs.encoding_type : [POPSAN, DiffPOP, StochPOP]
+  student.network_params.policy_kwargs.pop_size : [4,8,12,16,20]
+
+
+overrides:
+  student_type : snn
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 50
+        cfg_teacher : 
+            path_teacher : 'PPO_logs'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 142
+            reward_threshold_teacher : null
+
+  logger:
+      enable_wandb : true
+      wandb_phase : curriculum
+      wandb_project : mosaic_rl
+      wandb_mode : online
+      wandb_group : HC-v5_SpkEnc
+  
+
+# optional extras
+# seeds: [0, 1, 2]
+# tags:  ["halfcheetah", "sac", "distill"]
+
+
+
+# runs:
+#   - { student.lr: 0.001, finetuning.learning_rate: 0.0003 }
+#   - { student.lr: 0.0005, finetuning.learning_rate: 0.0001, logger.enable_wandb: true }
+# seeds: [0]

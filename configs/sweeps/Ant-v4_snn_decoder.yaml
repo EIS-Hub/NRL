@@ -1,0 +1,45 @@
+grid:
+  seed: [4]
+  student.network_params.policy_kwargs.pop_size: [10]
+  student.network_params.policy_kwargs.pop_out: [2,4,6,10]
+
+  student.network_params.policy_kwargs.encoding_type: ['POPSAN']
+  student.network_params.policy_kwargs.decoding_type: ['POPSAN']
+  
+  # student.network_params.policy_kwargs.encoding_type: ['DiffPOP']
+  # student.network_params.policy_kwargs.decoding_type: ['DiffPOP']
+
+  # network architecture
+  student.network_params.policy_kwargs.net_arch.pi : [[256,256]]
+  student.network_params.policy_kwargs.recurrent : [false]
+
+
+overrides:
+  student_type : snn
+  gpu_id : 0
+  env_id : Ant-v4
+  synch_seed_teacher : true
+
+  logger:
+      enable_wandb : true
+      wandb_phase : curriculum
+      wandb_project : NRL
+      wandb_mode : online
+      wandb_group : SNN_Ant-v4_decoder_f
+
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 50
+        cfg_teacher : 
+            path_teacher : 'logs_teacher'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 0
+            reward_threshold_teacher : null
+
+    - student_finetune:
+        time_step_train : 100_000
+        path_teacher : 'logs_teacher'
+        rl_algo_teacher : 'sac'
+        seed_teacher : 0
+        reward_threshold_teacher : null

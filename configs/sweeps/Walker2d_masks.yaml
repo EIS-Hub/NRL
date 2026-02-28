@@ -1,0 +1,49 @@
+grid:
+  seed: [0,1,2,3,4]
+  student_type: [mlp, rnn] # TODO: run the mlp
+  student.network_params.policy_kwargs.mask_input_type: [null, masked_position, masked_velocity]
+  # student.network_params.policy_kwargs.mask_input_type: [masked_velocity]
+  # student.network_params.policy_kwargs.mask_input_type: [null]
+
+
+overrides:
+  gpu_id : 1
+  env_id : Walker2d-v5
+  synch_seed_teacher : true
+  # student.network_params.policy_kwargs.net_arch.pi : [128,128]
+  # student.network_params.policy_kwargs.hidden_size : 128
+
+  logger:
+    enable_wandb : true
+    wandb_phase : curriculum
+    wandb_project : NRL
+    wandb_mode : online
+    wandb_group : Walker2d_masks_d
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 50
+        cfg_teacher : 
+            path_teacher : 'logs_teacher'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 0
+            reward_threshold_teacher : null
+
+    - student_finetune:
+        time_step_train : 200_000
+        path_teacher : 'logs_teacher'
+        rl_algo_teacher : 'sac'
+        seed_teacher : 0
+        reward_threshold_teacher : null
+  
+
+# optional extras
+# seeds: [0, 1, 2]
+# tags:  ["halfcheetah", "sac", "distill"]
+
+
+
+# runs:
+#   - { student.lr: 0.001, finetuning.learning_rate: 0.0003 }
+#   - { student.lr: 0.0005, finetuning.learning_rate: 0.0001, logger.enable_wandb: true }
+# seeds: [0]

@@ -1,0 +1,40 @@
+grid:
+  seed: [3]
+
+overrides:
+  student_type : mosaic
+
+  curriculum:
+    - student_learn:
+        epochs_train_student : 50
+        cfg_teacher : 
+            path_teacher : 'PPO_logs'
+            rl_algo_teacher : 'sac'
+            seed_teacher : 2
+            reward_threshold_teacher : 5000
+
+    - student_finetune:
+        time_step_train : 50_000
+        path_teacher : 'PPO_logs'
+        rl_algo_teacher : 'sac'
+        seed_teacher : 2
+        reward_threshold_teacher : 5000
+
+  logger:
+      enable_wandb : true
+      wandb_phase : curriculum
+      wandb_project : mosaic_rl
+      wandb_mode : online
+      wandb_group : HC-v5_mosaic_samples
+  
+
+# optional extras
+# seeds: [0, 1, 2]
+# tags:  ["halfcheetah", "sac", "distill"]
+
+
+
+# runs:
+#   - { student.lr: 0.001, finetuning.learning_rate: 0.0003 }
+#   - { student.lr: 0.0005, finetuning.learning_rate: 0.0001, logger.enable_wandb: true }
+# seeds: [0]

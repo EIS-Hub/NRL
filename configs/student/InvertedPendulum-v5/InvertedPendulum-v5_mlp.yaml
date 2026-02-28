@@ -1,0 +1,70 @@
+### Hyperparameters taken from https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml
+
+seed : 0
+
+# training setting
+train_setting:
+  'n_timesteps': 1e6
+  'n_steps': 512
+
+# loss setting
+lambda_kl     : 0.0
+lambda_diff   : 0.0
+lambda_smooth : 0.0
+
+# teacher params
+path_teacher : 'logs_teacher'
+rl_algo_teacher : 'sac'
+seed_teacher : 0
+
+# standard configs (from argparse)
+save_model : False
+train_model : False
+load_model : False
+batch_size : 256
+sequence_length : 16
+eval_every : 5
+epochs : 50
+student_type : mlp
+verbose : False
+record_video: True
+record_video_state : False
+video_length: 400
+
+# ppo params
+ppo_params:
+  'batch_size': 64
+  'gamma': 0.98
+  'learning_rate': 2.0633e-05
+  'ent_coef': 0.000401762
+  'clip_range': 0.1
+  'n_epochs': 20
+  'gae_lambda': 0.92
+  'max_grad_norm': 0.8
+  'vf_coef': 0.58096
+
+training_algo : 'PPO'
+
+# network parameters
+network_params:
+  policy: 'MLP_agent'
+  
+  policy_kwargs: 
+
+      net_arch : 
+          'pi' : [64,64]
+      quant_input : null
+      bias : true
+      activation_fn : 'relu'
+      mask_input_type : null
+      differential_input : false
+      # 'quant_arch' :
+      #   'pi' : 
+      #     - 'levels' : 16 #0.025
+      #     - 'levels' : 16
+
+      # 'quant_acts' :
+      #   'pi' : 
+      #     - 'q_suppress' : 0.8 #0.025
+      #     - 'q_suppress' : 0.8
+      #     - 'q_suppress' : 0.0
